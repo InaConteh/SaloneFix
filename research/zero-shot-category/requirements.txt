@@ -1,0 +1,20 @@
+# Dependencies for the zero-shot category research spike ONLY.
+#
+# This file is deliberately separate from backend/requirements.txt. The spike
+# runs outside the SaloneFix application and must never become an application
+# dependency while AI_ENABLED is False (see CLAUDE.md and
+# docs/specs/06-ai/ai-strategy-and-build-rules.md).
+#
+# Install into a dedicated virtualenv, NOT backend/.venv:
+#   py -m venv research/zero-shot-category/.venv
+#   research/zero-shot-category/.venv/Scripts/python.exe -m pip install \
+#       -r research/zero-shot-category/requirements.txt \
+#       --extra-index-url https://download.pytorch.org/whl/cpu
+#
+# The CPU wheel index keeps the download to a few hundred megabytes; this spike
+# needs no GPU.
+
+torch>=2.9,<3
+transformers>=4.57,<5
+pillow>=11,<13
+scikit-learn>=1.6,<2

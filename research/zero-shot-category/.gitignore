@@ -1,0 +1,16 @@
+# Isolated environment for this spike. Never shared with backend/.venv.
+.venv/
+__pycache__/
+*.pyc
+
+# Evaluation images are locally collected field photographs. They are never
+# committed: they are personal data about real places and, in some frames,
+# real people, and the repository is not an approved store for them. Keep them
+# on the collecting machine and record only the derived metrics.
+samples/**
+!samples/README.md
+
+# Run records may embed local file names; write them where you want them and
+# commit deliberately, not by default.
+*.run.json
+runs/
