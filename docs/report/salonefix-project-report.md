@@ -62,7 +62,7 @@ Public-service institutions in Freetown depend on citizen reports to find infras
 
 The system was developed iteratively in Python and TypeScript, using FastAPI with SQLAlchemy and SQLite on the server and React with Vite on the client. It implements a complete, human-authored lifecycle: a resident submits a report with a category, description, location and optional photograph; a moderator verifies, rejects, requests clarification or links it to an incident; the incident is assigned to a responsible institution; an officer records progress and submits resolution evidence; a moderator reviews that evidence before closure; and the resident may dispute a resolution, which reopens the case. Every material decision writes an append-only audit event recording actor, timestamp, reason, previous state and new state.
 
-A central methodological decision shapes the delivery. Artificial-intelligence and messaging integrations are present in the architecture as flag-gated adapters but are **disabled in the delivered build**, because the comparative evaluation the project ultimately intends requires a human-only baseline that cannot be measured once automated assistance is present. This report therefore documents and evaluates Phase One, the human-first foundation.
+A central methodological decision shapes the delivery. Artificial-intelligence and messaging integrations are present in the architecture as flag-gated adapters but are **disabled in the delivered build**, because the comparative evaluation the project ultimately intends requires a human-only baseline that cannot be measured once automated assistance is present. This report therefore documents and evaluates Phase One, the human-first foundation. The comparison of human-only, AI-only and hybrid verification required by the project's fourth objective was consequently not reached within the project period, and the four hypotheses that depend on it remain untested; Section 3.6 reports this directly rather than estimating a result.
 
 Evaluation was technical rather than participant-based. The delivered build passes 47 backend tests in 22.03 seconds and 14 frontend tests, with a warning-free lint and a successful production build. Twelve of the fifteen specified acceptance cases are covered by individually named tests; the remaining three are exercised by an integration test and an end-to-end demonstration that completes an eleven-step lifecycle and produces a thirteen-event audit chain. Authorisation, media privacy, idempotency, rate limiting and audit integrity were verified, including that reading the audit log is itself audited. Participant usability evaluation was not conducted within the project period and is reported as outstanding, with the instruments prepared.
 
@@ -94,11 +94,12 @@ The contribution is a working, inspectable civic-reporting workflow for a low-re
 | 1.4 Aim of the Project | 4 |
 | 1.5 Project Objectives | 4 |
 | 1.6 Project Questions | 4 |
-| 1.7 Significance of the Project | 5 |
-| 1.8 Scope of the Project | 5 |
-| 1.9 Limitations | 7 |
-| 1.10 Definition of Key Terms | 8 |
-| 1.11 Structure of the Report | 9 |
+| 1.7 Research Hypotheses | 5 |
+| 1.8 Significance of the Project | 5 |
+| 1.9 Scope of the Project | 6 |
+| 1.10 Limitations | 7 |
+| 1.11 Definition of Key Terms | 8 |
+| 1.12 Structure of the Report | 9 |
 | **Chapter Two: Development Methodology** | 10 |
 | **Chapter Three: Product Evaluation and Outcomes** | 24 |
 | References | 34 |
@@ -225,30 +226,39 @@ A second gap is methodological. A system can claim to improve accountability wit
 
 ## 1.4 Aim of the Project
 
-The aim of this project is to design, develop and evaluate SaloneFix, a public-service reporting platform for Freetown that improves the precision, verifiability and accountability of civic reports through human verification before dispatch, required evidence before closure, a resident route to contest a resolution, and a complete append-only audit history, delivered so that automated assistance can later be introduced and measured against it.
+The aim of this project is to design, develop and evaluate SaloneFix, an AI-powered public-service reporting platform that improves the precision, verifiability and accountability of civic reports in Sierra Leone through multimodal verification, spatial corroboration, metadata-assisted evidence checks and human oversight.
 
 ## 1.5 Project Objectives
 
-1. To investigate the information, verification, privacy and operational workflow requirements for a public-service reporting platform in Freetown, Sierra Leone.
-2. To analyse existing digital reporting and civic-accountability systems and identify the technical and operational gaps that SaloneFix addresses.
-3. To design and develop a working prototype implementing the complete reporting lifecycle — submission, moderation, incident formation, institutional assignment, progress, resolution evidence, evidence review, dispute, reopening and audit — under human authority, with automated components isolated behind feature flags so that the system remains fully operable with them disabled.
-4. To measure and freeze a human-only baseline for report quality, routing, evidence sufficiency and moderator workload, establishing the reference against which later AI-assisted configurations can be compared.
-5. To test and evaluate the delivered system for functional correctness, authorisation, privacy, evidence integrity and audit completeness, and to assess its suitability for a future pilot deployment.
+1. To investigate the information, verification, privacy and operational workflow requirements for an AI-assisted public-service reporting platform in Freetown, Sierra Leone.
+2. To review and analyse existing digital reporting and civic-accountability approaches, and to identify the technical and operational gaps that SaloneFix is designed to address.
+3. To design and develop a verify-first SaloneFix prototype integrating text, image and location capture, spatial clustering, metadata-assisted evidence review, AI-assisted classification, human moderation, institutional assignment and audit logging.
+4. To implement and compare three verification approaches — a human-only baseline, an AI-only model, and the SaloneFix hybrid model — and to evaluate them using classification accuracy, precision, recall, false-positive rate, duplicate reduction, resolution-evidence rejection rate, verification confidence and moderator workload.
+5. To assess the usability, privacy, fairness, technical limitations and overall suitability of the prototype for potential future pilot deployment.
 
 ## 1.6 Project Questions
 
-**Main question.** Can a civic-reporting workflow that places verification before institutional dispatch, requires evidence before closure and records every decision be implemented and demonstrated to work in a low-resource urban context?
+**Main question.** To what extent does a hybrid human-and-AI verification model improve data precision and institutional accountability compared with standard digital reporting in a low-resource urban context?
 
 **Supporting questions.**
 
-1. What functional, operational, privacy and verification requirements should guide a public-service reporting platform in Sierra Leone?
-2. How can the distinction between a resident's report and an institution's incident be modelled so that duplicate reporting is handled without discarding any report?
-3. How can authorisation be enforced so that each role — resident, moderator, officer, auditor, administrator — sees and acts on only what it is entitled to?
-4. How can evidence be made immutable, private and nonetheless inspectable by an accountable reviewer?
-5. To what extent can the complete lifecycle be exercised, and its audit history reconstructed, with all automated assistance disabled?
+1. What functional, operational, privacy and verification requirements should guide an AI-assisted public-service reporting platform in Sierra Leone?
+2. To what extent does spatial corroboration improve the identification and prioritisation of genuine public-service incidents compared with treating reports individually?
+3. To what extent can available image metadata assist a human reviewer in detecting inconsistent or unverifiable resolution evidence?
+4. How does a multimodal model perform when image, text and spatial context are considered together rather than independently?
+5. To what extent does the hybrid model improve data precision and institutional accountability compared with human-only and AI-only models?
 6. What usability, infrastructure, privacy and fairness risks must be addressed before deployment in a real public-service environment?
 
-## 1.7 Significance of the Project
+## 1.7 Research Hypotheses
+
+The following hypotheses are stated for testing, not assumed to hold. Section 3.6 reports the extent to which the project was able to test them.
+
+- **H1.** The hybrid model will achieve higher report-classification precision than the AI-only model.
+- **H2.** The hybrid model will reduce false-positive and duplicate-report rates relative to an unverified digital-reporting baseline.
+- **H3.** Metadata-assisted resolution checks will surface a measurable proportion of inconsistent resolution submissions that a status-only workflow would not detect.
+- **H4.** Human review of low-confidence or conflicting cases will reduce serious routing errors relative to fully automatic routing.
+
+## 1.8 Significance of the Project
 
 For residents, the project offers a clearer channel for reporting public-service problems and for seeing what institutions did in response, including the evidence on which a case was closed and a route to contest it.
 
@@ -262,7 +272,7 @@ The methodological contribution is the deliberate sequencing: a complete human-o
 
 The project does not claim that software reforms public institutions. Its contribution is a prototype, and evidence about one mechanism that may support more accountable institutional workflows.
 
-## 1.8 Scope of the Project
+## 1.9 Scope of the Project
 
 The project covers a working prototype for public-service incident reporting in Freetown, Sierra Leone. Four categories are implemented and seeded: damaged roads and potholes, drainage and flooding, waste management, and public facilities. Three responding institutions are configured: Freetown City Council, the Sierra Leone Roads Authority and Guma Valley Water Company. Six user roles are implemented: citizen, moderator, institutional officer, auditor, administrator, and the unauthenticated public view.
 
@@ -276,11 +286,13 @@ The project covers a working prototype for public-service incident reporting in 
 |---|---|---|
 | 1. Human-First Foundation | The complete lifecycle under human authority, with AI and messaging integrations disabled by configuration | **Delivered and evaluated here** |
 | 2. Human-Only MVP and Baseline | Controlled scenarios, participant acceptance testing and measurement of the human-only baseline, which is then frozen | Instrumentation delivered; participant measurement outstanding |
-| 3. Hybrid Human and AI | AI adapters introduced behind feature flags, producing recommendations a human may accept, correct or ignore, evaluated against the frozen baseline | Not started; outside the scope of this report |
+| 3. Hybrid Human and AI | AI adapters introduced behind feature flags, producing recommendations a human may accept, correct or ignore, evaluated against the frozen baseline | **Not reached.** Required by Objective 4; see Section 3.6 |
 
 **Excluded.** The project does not provide a nationwide production service, replace emergency services, make findings of dishonesty against any person or institution, guarantee that an incident is genuine, or make institutional decisions without an accountable human. Artificial-intelligence classification and WhatsApp messaging are **not** part of the delivered build: they exist in the architecture as adapter boundaries and configuration flags, both set to disabled, and the system is fully operable in that state. Multi-worker production deployment, managed database hosting and object storage are outside the delivered scope.
 
-## 1.9 Limitations
+## 1.10 Limitations
+
+**The comparison required by Objective 4 was not performed.** Objectives 3 and 4 commit the project to implementing AI-assisted classification and to comparing a human-only baseline, an AI-only model and the hybrid model against one another. Neither the AI-only nor the hybrid configuration was implemented within the project period, and the human-only baseline was not measured from participant sessions. Hypotheses H1 to H4 are therefore untested. Section 3.6 reports this directly, and Section 1.9 explains the sequencing constraint that governs when the comparison can legitimately be run: a human-only baseline cannot be recovered once moderators have seen machine recommendations, so running the comparison out of order would have produced a result that could not be interpreted.
 
 **Participant evaluation was not completed.** The technical evaluation in Chapter Three was produced from the delivered build. Usability and acceptance measurement with residents and institutional staff was not carried out within the project period. The instruments were prepared and are included as appendices, but no participant data is reported, and no claim about usability is made.
 
@@ -294,7 +306,7 @@ The project covers a working prototype for public-service incident reporting in 
 
 **Institutional access was limited.** Requirements were derived from the specification pack, the comparative review and the project's own analysis. Formal interviews with Freetown City Council and the Sierra Leone Roads Authority were requested through the University but had not been completed at the time of writing, so the routing matrix and evidence rules remain subject to institutional confirmation.
 
-## 1.10 Definition of Key Terms
+## 1.11 Definition of Key Terms
 
 **Table 1.2 Definition of key terms**
 
@@ -314,9 +326,9 @@ The project covers a working prototype for public-service incident reporting in 
 | **Idempotency key** | A client-generated identifier that lets a retried submission be recognised rather than creating a duplicate record. |
 | **Human-only baseline** | The measured performance of the complete workflow with every automated component disabled, frozen as the reference for later comparison. |
 
-## 1.11 Structure of the Report
+## 1.12 Structure of the Report
 
-**Chapter One** introduces the problem, states the aim, objectives and project questions, and sets the scope and limitations.
+**Chapter One** introduces the problem, states the aim, objectives, project questions and hypotheses, and sets the scope and limitations.
 
 **Chapter Two** documents how the system was built: the development approach, requirement analysis, data-collection methods, functional and non-functional requirements, the system design with its diagrams, the technologies actually used, the development sequence, the testing methodology, and the challenges encountered with the responses to them.
 
@@ -590,7 +602,7 @@ Four levels of testing were applied, and the suite was written alongside the imp
 
 Three testing principles were adopted deliberately. Every new endpoint required at least a happy-path test, a forbidden-role test and, where a state machine was involved, an invalid-state test. Tests never contact a live service; the client suite replaces the network layer. And a failing suite blocks the branch: continuous integration runs migrations, the server tests, the linter, the client tests and the production build on every push.
 
-A separate end-to-end demonstration script drives the services directly through a complete lifecycle and prints the resulting audit chain. Its purpose is different from the test suite's: it produces human-readable evidence that the whole workflow holds together, which Section 3.6 presents.
+A separate end-to-end demonstration script drives the services directly through a complete lifecycle and prints the resulting audit chain. Its purpose is different from the test suite's: it produces human-readable evidence that the whole workflow holds together, which Section 3.7 presents.
 
 ## 2.9 Challenges Encountered and Solutions
 
@@ -700,7 +712,7 @@ The backend suite was executed against the delivered build. **All 47 tests passe
 
 ### 3.4.2 Acceptance case coverage
 
-Fifteen acceptance cases are specified. Twelve are covered by individually named tests. Three — TC-008, TC-009 and TC-010 — have no individually named test; the behaviour they specify is exercised by the full-lifecycle integration test and by the end-to-end demonstration reported in Section 3.6, both of which pass.
+Fifteen acceptance cases are specified. Twelve are covered by individually named tests. Three — TC-008, TC-009 and TC-010 — have no individually named test; the behaviour they specify is exercised by the full-lifecycle integration test and by the end-to-end demonstration reported in Section 3.7, both of which pass.
 
 **Table 3.3 Acceptance case coverage**
 
@@ -757,11 +769,29 @@ The evaluation instruments were prepared and are listed in the appendices: an in
 
 Participant sessions had not taken place at the time of writing. Accordingly, no task-completion rate, error count, task time or usability score is presented. Three measures defined in the project's evaluation protocol — correct-category rate, correct-routing rate and usability score — require adjudicated human labels or a survey instrument and therefore remain unmeasured. The metrics export built into the system declares these measures unavailable rather than estimating them, and this report does the same.
 
-What was evaluated instead is reported in Sections 3.4 and 3.6: the functional correctness, authorisation, privacy, evidence and audit behaviour of the delivered build, measured by execution.
+What was evaluated instead is reported in Sections 3.4 and 3.7: the functional correctness, authorisation, privacy, evidence and audit behaviour of the delivered build, measured by execution.
 
-## 3.6 Summary of Outcomes
+## 3.6 Comparative Evaluation of Verification Approaches
 
-### 3.6.1 Lifecycle demonstration
+**The comparison specified in Objective 4 was not performed, and no comparative result is reported.**
+
+Objective 4 commits the project to implementing and comparing three verification approaches against identical criteria. Their status in the delivered build is as follows.
+
+**Human-only baseline.** The configuration exists and is the delivered build: the complete lifecycle operating with every automated component disabled, verified by the tests in Section 3.4. The instrumentation needed to measure it — a read-only metrics export over a defined window — is implemented and tested. The baseline itself was not measured, because measurement requires participant sessions that were not conducted (Section 3.5).
+
+**AI-only model.** Not implemented. No classification model was integrated into the system, and no offline predictions were generated against a labelled evaluation set.
+
+**Hybrid model.** Not implemented. The AI adapter exists in the architecture as a boundary and a configuration flag set to disabled; no recommendation has ever been produced for, or shown to, a moderator.
+
+Consequently none of the measures named in Objective 4 — classification accuracy, precision, recall, false-positive rate, duplicate reduction, resolution-evidence rejection rate, verification confidence and moderator workload — is reported for any configuration, and **hypotheses H1 to H4 remain untested**.
+
+Two reasons account for this, and they are different in kind. The first is ordinary: the project period ended before the work was reached. The second is methodological and would have applied regardless of time. A human-only baseline is only valid if it is measured before any moderator has seen a machine recommendation, because a moderator's unassisted judgement cannot be observed afterwards. Implementing the hybrid configuration ahead of the baseline would therefore have produced a comparison with no valid reference, and the project's own build rules prohibit enabling AI before the baseline is frozen. Reporting an estimated or partial comparison was rejected for the same reason the three human-labelled measures in Section 3.5 are declared unavailable rather than inferred.
+
+One observation bearing on Objective 4 was recorded outside the delivered build and is noted here for completeness rather than as a result. In an offline trial using synthetic images, a zero-shot image-text model returned a confidence of 0.913 for the roads category on an image depicting nothing recognisable, while its independent absolute match score for the same pair was 0.001. The trial yields no performance figure, and no accuracy claim is made from it.
+
+## 3.7 Summary of Outcomes
+
+### 3.7.1 Lifecycle demonstration
 
 The end-to-end demonstration script was executed against the delivered build. It completed an eleven-step lifecycle: two citizen reports submitted; moderator verification; incident creation; the second report merged into the incident as a duplicate; assignment to Freetown City Council; officer acceptance and transition to in-progress; resolution evidence submitted; a photograph attached to that evidence; moderator approval of the resolution; a citizen dispute; and moderator reopening of the case.
 
@@ -789,7 +819,7 @@ Every entry carries an identified actor, a role, a timestamp and a written human
 
 Independently, the auditor interface was opened against the same database and displayed 46 events across all cases, including `AUDIT_ACCESSED` entries recording the auditor's own reads.
 
-### 3.6.2 Summary
+### 3.7.2 Summary
 
 The delivered build implements the complete public-service reporting lifecycle under human authority, for four categories and three institutions, across five authenticated roles.
 
@@ -799,7 +829,7 @@ The demonstration completed an eleven-step lifecycle including duplicate merging
 
 Authorisation was verified at both role and object level, including refusal of cross-institution access and redaction of other reporters' data from citizen-facing responses. Media was verified as reachable only through an authenticated session or a signed, expiring link. Idempotency, rate limiting and the category evidence rule were verified by execution. Operation with artificial intelligence disabled, and continued human operation when an optional provider is unavailable, were each verified by a dedicated acceptance test.
 
-Participant usability evaluation was not conducted. Three protocol measures requiring human labelling remain unmeasured and are declared as such.
+Participant usability evaluation was not conducted. Three protocol measures requiring human labelling remain unmeasured and are declared as such. The three-way comparison of verification approaches required by Objective 4 was not performed, and hypotheses H1 to H4 remain untested.
 ---
 
 ## REFERENCES
