@@ -272,6 +272,7 @@ The three measures in bold cannot be derived from system data. The export declar
 5. **Report the disagreement rate** between the two reviewers, not only the adjudicated ground truth.
 6. **Record the configuration.** Every reported run names the model identifier, the prompt or weights version, the threshold settings and the date. A result that cannot be reproduced from its recorded configuration is not reported.
 7. **Claim only what was measured.** The interpretation rule in the project's evaluation protocol applies: the system is not claimed to determine truth. Findings are stated as improvements in precision, traceability, consistency or operational usefulness within the tested conditions.
+8. **Report an absolute match score, never only a relative ranking.** A confidence computed across the four categories is constrained to sum to one, so it always nominates a winner and cannot express *none of these*. In an offline trial a zero-shot model returned 0.913 for `ROAD_POTHOLE` on an image depicting nothing recognisable, while its independent absolute match score for the same pair was 0.001. Every confidence reported as a result, and every confidence surfaced to a moderator, carries an absolute match score alongside the ranking. `requires_human_review` is set whenever the absolute score is low, however decisive the ranking appears. A model whose output cannot express *no category applies* is not fit for this task.
 
 ## 11. Execution checklist
 
